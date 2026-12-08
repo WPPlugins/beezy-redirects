@@ -4,7 +4,7 @@ Tags: redirect, 301, 404, redirection, seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ No.
 6. Import from Redirection, Rank Math and other plugins, from a CSV file or from .htaccess.
 
 == Changelog ==
+
+= 1.0.1 =
+* New Pro tab that lists what Beezy Redirects Pro adds. It is shown only when Pro is not installed and has no locked or disabled settings.
 
 = 1.0.0 =
 * First release.

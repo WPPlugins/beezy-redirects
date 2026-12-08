@@ -223,6 +223,8 @@ final class Rest {
 					'home'      => home_url( '/' ),
 					'homePath'  => Url::home_path(),
 					'permalink' => (bool) get_option( 'permalink_structure' ),
+					'pro'       => defined( 'BEEZY_REDIRECTS_PRO_VERSION' ),
+					'proUrl'    => 'https://beezycode.com/product/beezy-redirects/?utm_source=wp-admin&utm_medium=pro-tab&utm_campaign=beezy-redirects-free',
 				)
 			)
 		);
