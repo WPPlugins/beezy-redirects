@@ -173,7 +173,7 @@
 			['404', __('404 errors', DOMAIN), l.visitors],
 			['tools', __('Import & tools', DOMAIN)],
 			['settings', __('Settings', DOMAIN)]
-		].concat(state.pro ? [] : [['pro', 'Pro']]));
+		]);
 		return h('div', { class: 'bzr-tabs', role: 'tablist' }, list.map(function (t) {
 			var b = h('button', { type: 'button', role: 'tab', 'aria-selected': route === t[0] ? 'true' : 'false' }, [t[1], t[2] ? h('span', { class: 'bzr-count', text: num(t[2]) }) : null]);
 			b.addEventListener('click', function () { go(t[0]); });
@@ -642,37 +642,7 @@
 		return hooks.applyFilters('beezyRedirects.settings', out, draft, showBar);
 	}
 
-	function viewPro() {
-		var rows = [
-			[__('Redirects with 301, 302, 307, 308, 410 and 451', DOMAIN), true],
-			[__('Wildcards and regular expressions', DOMAIN), true],
-			[__('404 log, URL tester, chains and loops check', DOMAIN), true],
-			[__('Automatic redirects when a slug changes', DOMAIN), true],
-			[__('CSV import and export, import from other redirect plugins', DOMAIN), true],
-			[__('Conditions: country, device, browser language, login status, user role, referrer, days, hours, cookie', DOMAIN), false],
-			[__('Site migration assistant (from a sitemap or CSV of old addresses)', DOMAIN), false],
-			[__('Automatic 404 repair (old slugs, close matches)', DOMAIN), false],
-			[__('Broken link scanner that fixes links inside your content', DOMAIN), false],
-			[__('Email and webhook alerts, weekly report', DOMAIN), false],
-			[__('Export rules for Apache (.htaccess) and Nginx', DOMAIN), false],
-			[__('Priority support', DOMAIN), false]
-		];
-		var table = h('table', { class: 'bzr-compare' }, [
-			h('thead', {}, [h('tr', {}, [h('th', { text: '' }), h('th', { text: __('Free', DOMAIN) }), h('th', { text: 'Pro' })])]),
-			h('tbody', {}, rows.map(function (r) {
-				return h('tr', {}, [h('td', { text: r[0] }), h('td', { text: r[1] ? '✓' : '—' }), h('td', { text: '✓' })]);
-			}))
-		]);
-		var link = h('a', { class: 'bzr-btn bzr-btn--honey', href: state.proUrl, target: '_blank', rel: 'noopener', text: __('See plans on beezycode.com', DOMAIN) });
-		return h('div', { class: 'bzr-card' }, [
-			h('h3', { text: 'Beezy Redirects Pro' }),
-			h('p', { class: 'sub', text: __('Everything in the free version, plus rules that depend on the visitor, migration help and automatic fixes for broken links.', DOMAIN) }),
-			table,
-			h('p', {}, [link])
-		]);
-	}
-
-	VIEWS = { overview: viewOverview, redirects: viewRedirects, '404': view404, tools: viewTools, settings: viewSettings, pro: viewPro };
+	VIEWS = { overview: viewOverview, redirects: viewRedirects, '404': view404, tools: viewTools, settings: viewSettings };
 
 	window.addEventListener('hashchange', function () {
 		var r = location.hash.replace('#', '') || 'overview';

@@ -265,8 +265,3 @@
 	.bzr-stats { gap: 8px; }
 	.bzr-stat { padding: 12px 14px; }
 }
-
-.bzr-compare { width: 100%; border-collapse: collapse; margin: 6px 0 18px; }
-.bzr-compare th, .bzr-compare td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
-.bzr-compare th:not(:first-child), .bzr-compare td:not(:first-child) { width: 70px; text-align: center; }
-.bzr-compare tbody tr:last-child td { border-bottom: 0; }

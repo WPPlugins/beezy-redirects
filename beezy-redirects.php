@@ -3,7 +3,7 @@
  * Plugin Name:       Beezy Redirects
  * Plugin URI:        https://beezycode.com/product/beezy-redirects/
  * Description:       Redirects and 404 errors in one clear screen: 301, 302, 307, 308 and 410 rules, wildcards and regex with a live tester, automatic redirects when a slug changes, a 404 log with suggested pages, chain and loop repair, and imports from other redirect plugins.
- * Version:           1.0.1
+ * Version:           1.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            BeezyCode
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BEEZY_REDIRECTS_VERSION', '1.0.1' );
+define( 'BEEZY_REDIRECTS_VERSION', '1.0.0' );
 define( 'BEEZY_REDIRECTS_FILE', __FILE__ );
 define( 'BEEZY_REDIRECTS_PATH', plugin_dir_path( __FILE__ ) );
 
